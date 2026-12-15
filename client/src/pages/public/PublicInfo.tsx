@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { QRCodeSVG } from 'qrcode.react';
 import { ArrowLeft, Printer, ShieldCheck, Stethoscope } from 'lucide-react';
 import type { PharmacyProfile } from '../../../../shared/types';
-import { API_BASE } from '../../lib/api';
+import { apiFetch } from '../../lib/api';
 
 export const PublicInfo: React.FC<{ defaultSlug?: string; basePath?: string }> = ({ defaultSlug, basePath }) => {
   const params = useParams<{ slug: string }>();
@@ -12,9 +12,9 @@ export const PublicInfo: React.FC<{ defaultSlug?: string; basePath?: string }> =
 
   useEffect(() => {
     if (!slug) return;
-    fetch(`${API_BASE}/api/public/${slug}`)
-      .then((r) => (r.ok ? r.json() : null))
-      .then((json) => setProfile(json?.profile || null));
+    apiFetch<any>(`/public/${slug}`)
+      .then((json) => setProfile(json?.profile || null))
+      .catch(() => setProfile(null));
   }, [slug]);
 
   if (!profile) {

@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link, NavLink, useParams } from 'react-router-dom';
 import { Clock, MapPin, Menu, MessageCircle, Phone, ShieldCheck, X } from 'lucide-react';
 import type { PharmacyProfile } from '../../../../shared/types';
-import { API_BASE } from '../../lib/api';
+import { apiFetch } from '../../lib/api';
 
 export interface PublicProfileBundle {
   profile: Omit<PharmacyProfile, 'upiVpa'>;
@@ -23,9 +23,9 @@ export const PublicShell: React.FC<{
   useEffect(() => {
     if (!slug) return;
     setLoading(true);
-    fetch(`${API_BASE}/api/public/${slug}`)
-      .then((r) => (r.ok ? r.json() : null))
+    apiFetch<PublicProfileBundle>(`/public/${slug}`)
       .then((json) => setBundle(json))
+      .catch(() => setBundle(null))
       .finally(() => setLoading(false));
   }, [slug]);
 

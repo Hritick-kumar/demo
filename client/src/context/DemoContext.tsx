@@ -64,11 +64,13 @@ export const DemoProvider: React.FC<{ children: React.ReactNode }> = ({ children
         apiFetch<PharmacyProfile[]>('/profiles'),
         apiFetch<RolePermissionMatrix[]>('/profiles/roles'),
       ]);
-      setProfiles(profs);
-      setRoles(roleList);
-      if (profs.length > 0 && !profs.some((p) => p.id === activeProfileId)) {
-        setActiveProfileId(profs[0].id);
-        setApiContext(profs[0].id, staffRole);
+      const safeProfs = Array.isArray(profs) ? profs : [];
+      const safeRoles = Array.isArray(roleList) ? roleList : [];
+      setProfiles(safeProfs);
+      setRoles(safeRoles);
+      if (safeProfs.length > 0 && !safeProfs.some((p) => p.id === activeProfileId)) {
+        setActiveProfileId(safeProfs[0].id);
+        setApiContext(safeProfs[0].id, staffRole);
       }
     } finally {
       setLoading(false);

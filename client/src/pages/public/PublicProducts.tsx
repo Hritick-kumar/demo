@@ -3,7 +3,7 @@ import { useParams, useSearchParams } from 'react-router-dom';
 import { FileText, Pill, RefreshCw, Search } from 'lucide-react';
 import type { PublicMedicineItem } from '../../../../shared/types';
 import { formatDateTime, formatINR } from '../../lib/format';
-import { API_BASE } from '../../lib/api';
+import { apiFetch } from '../../lib/api';
 import { PublicShell } from './PublicShell';
 
 export const PublicProducts: React.FC<{ defaultSlug?: string; basePath?: string }> = ({ defaultSlug, basePath }) => {
@@ -27,13 +27,14 @@ export const PublicProducts: React.FC<{ defaultSlug?: string; basePath?: string 
     if (brand !== 'All') params.set('brand', brand);
     if (availability !== 'All') params.set('availability', availability);
 
-    const res = await fetch(`${API_BASE}/api/public/${slug}/medicines?${params.toString()}`);
-    if (res.ok) {
-      const json = await res.json();
-      setMedicines(json.items);
-      setBrands(json.brands);
-      setCategories(json.categories);
-      setLastSyncedAt(json.lastSyncedAt);
+    try {
+      const json = await apiFetch<any>(`/public/${slug}/medicines?${params.toString()}`);
+      setMedicines(json.items || []);
+      setBrands(json.brands || []);
+      setCategories(json.categories || []);
+      setLastSyncedAt(json.lastSyncedAt || '');
+    } catch {
+      // ignore
     }
   }, [slug, search, category, brand, availability]);
 

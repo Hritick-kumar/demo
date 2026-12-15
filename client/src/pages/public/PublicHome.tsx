@@ -16,7 +16,7 @@ import {
 } from 'lucide-react';
 import type { PublicMedicineItem } from '../../../../shared/types';
 import { formatDateTime, formatINR } from '../../lib/format';
-import { API_BASE } from '../../lib/api';
+import { apiFetch } from '../../lib/api';
 import { PublicShell } from './PublicShell';
 
 export const PublicHome: React.FC<{ defaultSlug?: string; basePath?: string }> = ({ defaultSlug, basePath }) => {
@@ -29,14 +29,14 @@ export const PublicHome: React.FC<{ defaultSlug?: string; basePath?: string }> =
 
   useEffect(() => {
     if (!slug) return;
-    fetch(`${API_BASE}/api/public/${slug}/medicines`)
-      .then((r) => (r.ok ? r.json() : null))
+    apiFetch<any>(`/public/${slug}/medicines`)
       .then((json) => {
         if (json) {
           setMedicines(json.items || []);
           setLastSyncedAt(json.lastSyncedAt || '');
         }
-      });
+      })
+      .catch(() => {});
   }, [slug]);
 
   const base = basePath !== undefined ? basePath : `/store/${slug}`;
