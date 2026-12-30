@@ -219,7 +219,13 @@ export const DemoSelector: React.FC = () => {
                       </div>
                       <div>
                         <span className="inline-block rounded-full bg-slate-100 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-600">
-                          {p.demoBadgeText} • Theme: {p.theme}
+                          {p.slug === 'nizamgarh-care'
+                            ? 'Design 1: Heritage Family Editorial'
+                            : p.slug === 'metroplus-chemists'
+                              ? 'Design 2: Urban Express Cyan + Scooter'
+                              : p.slug === 'aarogya-wellness'
+                                ? 'Design 3: Botanical Wellness + Mascot'
+                                : 'Design 4: 24/7 Clinical Emergency Hub'}
                         </span>
                         <h3 className="font-display mt-1 text-lg font-bold text-slate-900">{p.name}</h3>
                       </div>

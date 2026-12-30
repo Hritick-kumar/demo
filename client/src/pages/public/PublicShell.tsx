@@ -63,19 +63,19 @@ export const PublicShell: React.FC<{
     <div className="flex min-h-screen flex-col bg-white text-slate-900">
       {/* Header */}
       <header className="sticky top-0 z-30 border-b border-slate-100 bg-white/95 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
-          <Link to={base} className="flex items-center gap-2.5 shrink-0">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 sm:gap-4 px-3 sm:px-6 py-3">
+          <Link to={base} className="flex min-w-0 flex-1 lg:flex-none items-center gap-2.5">
             <div
-              className="flex h-9 w-9 items-center justify-center rounded-xl text-sm font-extrabold text-white shadow-xs"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-sm font-extrabold text-white shadow-xs"
               style={{ backgroundColor: profile.accentColor }}
             >
               {profile.logoText}
             </div>
-            <div>
-              <div className="font-display text-base font-bold text-slate-900 whitespace-nowrap">
+            <div className="min-w-0">
+              <div className="font-display text-sm sm:text-base font-bold text-slate-900 truncate">
                 {profile.name}
               </div>
-              <div className="text-[11px] text-slate-500 whitespace-nowrap">
+              <div className="text-[11px] text-slate-500 truncate">
                 {profile.city}, {profile.state}
               </div>
             </div>
@@ -100,18 +100,20 @@ export const PublicShell: React.FC<{
             ))}
           </nav>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <a
               href={`https://wa.me/${profile.whatsapp}`}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full bg-amber-400 px-4 py-2 text-xs font-bold text-slate-900 shadow-xs hover:bg-amber-500 transition whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 rounded-full bg-amber-400 px-3 sm:px-4 py-2 text-[11px] sm:text-xs font-bold text-slate-900 shadow-xs hover:bg-amber-500 transition whitespace-nowrap"
             >
-              <MessageCircle className="h-3.5 w-3.5" />
-              Order / Enquire
+              <MessageCircle className="h-3.5 w-3.5 shrink-0" />
+              <span className="hidden sm:inline">Order / Enquire</span>
+              <span className="sm:hidden">Enquire</span>
             </a>
             <button
               onClick={() => setMobileMenu(!mobileMenu)}
+              aria-label="Toggle navigation menu"
               className="rounded-xl border border-slate-200 p-2 text-slate-700 lg:hidden"
             >
               {mobileMenu ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}

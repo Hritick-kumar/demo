@@ -20,6 +20,13 @@ export const PublicAbout: React.FC<{ defaultSlug?: string; basePath?: string }> 
               <p className="mx-auto mt-4 max-w-2xl text-sm sm:text-base text-slate-600 leading-relaxed">
                 {profile.about}
               </p>
+              <div className="mt-8 overflow-hidden rounded-3xl border border-emerald-100 shadow-lg">
+                <img
+                  src="/images/pharmacy-interior.jpg"
+                  alt={profile.name}
+                  className="h-64 sm:h-80 w-full object-cover animate-ken-burns"
+                />
+              </div>
             </div>
           </section>
 
@@ -64,9 +71,11 @@ export const PublicAbout: React.FC<{ defaultSlug?: string; basePath?: string }> 
             <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 sm:px-6 lg:grid-cols-2">
               <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
                 <div className="flex items-start gap-4">
-                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-700 shrink-0">
-                    <Stethoscope className="h-7 w-7" />
-                  </div>
+                  <img
+                    src="/images/pharmacist-care.jpg"
+                    alt={profile.pharmacistName}
+                    className="h-20 w-20 rounded-2xl object-cover shadow-xs shrink-0"
+                  />
                   <div>
                     <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700">
                       <Award className="h-3 w-3" /> Supervising Pharmacist
